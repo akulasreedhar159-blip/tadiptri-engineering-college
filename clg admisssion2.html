@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TECH Engineering College</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+    body{background:#f4f4f4;}
+    header{background:#003366;color:white;text-align:center;padding:20px;}
+    nav{background:#0055aa;padding:10px;text-align:center;}
+    nav a{color:white;text-decoration:none;margin:15px;font-weight:bold;cursor:pointer;}
+    section{display:none;padding:30px;}
+    section.active{display:block;}
+    .hero{background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1');
+        background-size:cover;color:white;text-align:center;padding:100px 20px;}
+    .hero h1{font-size:50px;}
+    .card{background:white;padding:20px;margin:20px 0;border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+    form input, form select{width:100%;padding:10px;margin:10px 0;}
+    button{background:#003366;color:white;padding:12px 20px;border:none;
+        cursor:pointer;border-radius:5px;}
+    footer{background:#003366;color:white;text-align:center;padding:15px;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>TECH Engineering College</h1>
+    <p>Admissions Open 2026-27</p>
+</header>
+
+<nav>
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('courses')">Courses</a>
+    <a onclick="showSection('admissions')">Admissions</a>
+    <a onclick="showSection('contact')">Contact</a>
+</nav>
+
+<!-- Home Section -->
+<section id="home" class="active">
+    <div class="hero">
+        <h1>Welcome to TECH College</h1>
+        <p>Build Your Future With Us</p>
+    </div>
+    <div class="card">
+        <h2>About Us</h2>
+        <p>TECH Engineering College is committed to providing quality education and shaping future engineers.</p>
+    </div>
+</section>
+
+<!-- Courses Section -->
+<section id="courses">
+    <div class="container">
+        <div class="card">
+            <h2>Available Courses</h2>
+            <ul>
+                <li>Computer Engineering</li>
+                <li>Electronics & Communication Engineering</li>
+                <li>Electrical Engineering</li>
+                <li>Mechanical Engineering</li>
+                <li>Civil Engineering</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Admissions Section -->
+<section id="admissions">
+    <div class="container">
+        <div class="card">
+            <h2>Admission Form</h2>
+            <form id="admissionForm">
+                <input type="text" name="fullname" placeholder="Full Name" required>
+                <input type="email" name="email" placeholder="Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <select name="course" required>
+                    <option value="">Select Course</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ECE">ECE</option>
+                    <option value="EEE">EEE</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                </select>
+                <button type="submit">Apply Now</button>
+            </form>
+            <div id="savedData"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact">
+    <div class="container">
+        <div class="card">
+            <h2>Contact Us</h2>
+            <p>Email: admissions@techcollege.com</p>
+            <p>Phone: +91-9876543210</p>
+            <p>Address: TECH Engineering College, Andhra Pradesh, India</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 TECH Engineering College | Admissions Office</p>
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+// Save form data in LocalStorage
+document.getElementById("admissionForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    let name = this.fullname.value;
+    let email = this.email.value;
+    let phone = this.phone.value;
+    let course = this.course.value;
+
+    let data = {name,email,phone,course};
+    localStorage.setItem("admissionData", JSON.stringify(data));
+
+    document.getElementById("savedData").innerHTML =
+        `<p><b>Saved Application:</b><br>Name: ${name}<br>Email: ${email}<br>Phone: ${phone}<br>Course: ${course}</p>`;
+    alert("Application saved locally!");
+});
+</script>
+
+</body>
+</html>
